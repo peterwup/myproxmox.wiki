@@ -105,6 +105,38 @@ lxc.mount.entry: /dev/video20 dev/video0 none bind,optional,create=file
 lxc.mount.entry: /dev/video21 dev/video1 none bind,optional,create=file
 ```
 
+https://man7.org/linux/man-pages/man7/cgroups.7.html
+
+**cat /proc/devices**
+# Device hirarchie 
+
+Character devices:
+ ...
+ 81 video4linux
+ 166 ttyACM
+ 188 ttyUSB
+ 189 usb_device
+ ...
+
+Block devices;
+....
+
+https://linuxcontainers.org/lxc/manpages/man5/lxc.container.conf.5.html
+https://linuxcontainers.org/lxc/manpages/man1/lxc-cgroup.1.html
+
+
+# erlaubt dem Kernel den Zugriff auf alle devices
+# ab hier macht es nur sinn mit lxc.cgroup2.devices.deny zu arbeiten
+lxc.cgroup2.devices.allow: a
+
+#lxc.cgroup2.devices.deny = a
+#lxc.cgroup2.devices.allow = c *:* m
+#lxc.cgroup2.devices.allow = b *:* m
+#lxc.cgroup2.devices.allow = c 1:3 rwm
+
+# drops all capabilities
+lxc.cap.drop =
+
 
 
 
