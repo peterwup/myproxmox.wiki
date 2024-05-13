@@ -42,7 +42,15 @@ SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1b3f", ATTRS{idProduct}=="2247", ATT
 ```
 
 **udevadm trigger**
+**ls -l /dev/tty* **
 
+```
+crw-rw-rw- 1 root dialout 166,  0 May 13 18:08 /dev/ttyACM0
+crw------- 1 root root      5,  3 May 13 17:38 /dev/ttyprintk
+lrwxrwxrwx 1 root root          7 May 13 17:38 /dev/ttyPrusa -> ttyACM0
+```
+
+**ls -l /dev/video***
 
 
 
