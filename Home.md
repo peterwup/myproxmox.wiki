@@ -63,9 +63,25 @@ lrwxrwxrwx 1 root root      6 May 13 17:38 /dev/video21 -> video3
 crw-rw-rw- 1 root video 81, 3 May 13 17:38 /dev/video3
 ```
 
+**nano /etc/pve/lxc/108.conf**
 
-
-
+```
+## Motioneye LXC
+arch: amd64
+cores: 2
+features: nesting=1
+hostname: motioneye
+memory: 1024
+net0: name=eth0,bridge=vmbr0,gw=192.168.0.1,hwaddr=A2:F2:91:77:C9:0F,ip=192.168.100.7/16,type=veth
+onboot: 1
+ostype: debian
+rootfs: local_zfs_sda:subvol-108-disk-0,size=8G
+swap: 512
+lxc.cap.drop:
+lxc.cgroup2.devices.allow: c 81:* rwm
+lxc.mount.entry: /dev/video10 dev/video0 none bind,optional,create=file
+lxc.mount.entry: /dev/video11 dev/video1 none bind,optional,create=file
+```
 
 
 
