@@ -83,6 +83,24 @@ lxc.mount.entry: /dev/video10 dev/video0 none bind,optional,create=file
 lxc.mount.entry: /dev/video11 dev/video1 none bind,optional,create=file
 ```
 
+```
+#Prusa container
+arch: amd64
+cores: 1
+hostname: octoprint
+memory: 1024
+net0: name=eth0,bridge=vmbr0,hwaddr=BC:24:11:36:9A:6F,ip=dhcp,type=veth
+onboot: 1
+ostype: debian
+rootfs: local_zfs_sda:subvol-110-disk-0,size=8G
+swap: 512
+lxc.cap.drop:
+lxc.cgroup2.devices.allow: c 166:* rwm
+lxc.cgroup2.devices.allow: c 81:* rwm
+lxc.mount.entry: /dev/ttyPrusa dev/ttyUSB0 none bind,optional,create=file
+lxc.mount.entry: /dev/video20 dev/video0 none bind,optional,create=file
+lxc.mount.entry: /dev/video21 dev/video1 none bind,optional,create=file
+```
 
 
 
