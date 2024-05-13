@@ -3,9 +3,9 @@ Es gibt 2 Webcams und einen 3D Ducker die an Proxmox angeschlossen sind:
 **lsusb**
 
 ```
-Bus 001 Device 017: ID 3443:60bb webcamvendor NexiGo N60 FHD Webcam Audio      (für motioneye)
+Bus 001 Device 017: ID 3443:60bb webcamvendor NexiGo N60 FHD Webcam Audio      (für 3D Druckere)
 Bus 001 Device 019: ID 2c99:0002 Prusa Original Prusa i3 MK3                   
-Bus 001 Device 020: ID 1b3f:2247 Generalplus Technology Inc. GENERAL WEBCAM    (für den 3D Drucker)
+Bus 001 Device 020: ID 1b3f:2247 Generalplus Technology Inc. GENERAL WEBCAM    (für motioneye)
 ```
 
 **ls -l /dev/ttyA***
