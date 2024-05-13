@@ -21,14 +21,15 @@ crw-rw-rw- 1 root video 81, 3 May 13 17:38 /dev/video3
 `SUBSYSTEM=="tty", ATTRS{idVendor}=="2c99", ATTRS{idProduct}=="0002" SYMLINK+="ttyPrusa", MODE="0666", GROUP="dialout"`
 
 **nano /etc/udev/rules.d/98-usb-video.rules**
-`#Webcam : Fujitsu `
-`SUBSYSTEM=="video4linux", ATTRS{idVendor}=="3443", ATTRS{idProduct}=="60bb", ATTR{index}=="0", MODE="0666", GROUP="video", SYMLINK+="video10"`
-`SUBSYSTEM=="video4linux", ATTRS{idVendor}=="3443", ATTRS{idProduct}=="60bb", ATTR{index}=="1", MODE="0666", GROUP="video", SYMLINK+="video11"`
 
-
-`# Webcam : Prusa`
-`SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1b3f", ATTRS{idProduct}=="2247", ATTR{index}=="0", MODE="0666", GROUP="video", SYMLINK+="video20"`
-`SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1b3f", ATTRS{idProduct}=="2247", ATTR{index}=="1", MODE="0666", GROUP="video", SYMLINK+="video21"`
+```
+#Webcam : Fujitsu `
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="3443", ATTRS{idProduct}=="60bb", ATTR{index}=="0", MODE="0666", GROUP="video", SYMLINK+="video10"`
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="3443", ATTRS{idProduct}=="60bb", ATTR{index}=="1", MODE="0666", GROUP="video", SYMLINK+="video11"`
+# Webcam : Prusa`
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1b3f", ATTRS{idProduct}=="2247", ATTR{index}=="0", MODE="0666", GROUP="video", SYMLINK+="video20"`
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1b3f", ATTRS{idProduct}=="2247", ATTR{index}=="1", MODE="0666", GROUP="video", SYMLINK+="video21"`
+```
 
 **udevadm trigger**
 
