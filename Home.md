@@ -52,6 +52,16 @@ lrwxrwxrwx 1 root root          7 May 13 17:38 /dev/ttyPrusa -> ttyACM0
 
 **ls -l /dev/video***
 
+```
+crw-rw-rw- 1 root video 81, 0 May 13 17:38 /dev/video0
+crw-rw-rw- 1 root video 81, 1 May 13 17:38 /dev/video1
+lrwxrwxrwx 1 root root      6 May 13 17:38 /dev/video10 -> video0
+lrwxrwxrwx 1 root root      6 May 13 17:38 /dev/video11 -> video1
+crw-rw-rw- 1 root video 81, 2 May 13 17:38 /dev/video2
+lrwxrwxrwx 1 root root      6 May 13 17:38 /dev/video20 -> video2
+lrwxrwxrwx 1 root root      6 May 13 17:38 /dev/video21 -> video3
+crw-rw-rw- 1 root video 81, 3 May 13 17:38 /dev/video3
+```
 
 
 
