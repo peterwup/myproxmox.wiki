@@ -83,6 +83,8 @@ lxc.mount.entry: /dev/video10 dev/video0 none bind,optional,create=file
 lxc.mount.entry: /dev/video11 dev/video1 none bind,optional,create=file
 ```
 
+**nano /etc/pve/lxc/110.conf**
+
 ```
 #Prusa container
 arch: amd64
