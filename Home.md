@@ -3,9 +3,9 @@ Es gibt 2 Webcams und einen 3D Ducker die an Proxmox angeschlossen sind:
 **lsusb**
 
 ```
-Bus 001 Device 017: ID 3443:60bb webcamvendor NexiGo N60 FHD Webcam Audio      (für 3D Druckere)
+Bus 001 Device 017: ID 3443:60bb webcamvendor NexiGo N60 FHD Webcam Audio      (für Motioneye)
 Bus 001 Device 019: ID 2c99:0002 Prusa Original Prusa i3 MK3                   
-Bus 001 Device 020: ID 1b3f:2247 Generalplus Technology Inc. GENERAL WEBCAM    (für motioneye)
+Bus 001 Device 020: ID 1b3f:2247 Generalplus Technology Inc. GENERAL WEBCAM    (für Prusa 3D Drucker)
 ```
 
 **ls -l /dev/ttyA***
@@ -33,10 +33,11 @@ SUBSYSTEM=="tty", ATTRS{idVendor}=="2c99", ATTRS{idProduct}=="0002" SYMLINK+="tt
 **nano /etc/udev/rules.d/98-usb-video.rules**
 
 ```
-#Webcam : Fujitsu 
+# Webcam : Nexio für Motioneye
 SUBSYSTEM=="video4linux", ATTRS{idVendor}=="3443", ATTRS{idProduct}=="60bb", ATTR{index}=="0", MODE="0666", GROUP="video", SYMLINK+="video10"
 SUBSYSTEM=="video4linux", ATTRS{idVendor}=="3443", ATTRS{idProduct}=="60bb", ATTR{index}=="1", MODE="0666", GROUP="video", SYMLINK+="video11"
-# Webcam : Prusa
+
+# Webcam : Generalplus Prusa
 SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1b3f", ATTRS{idProduct}=="2247", ATTR{index}=="0", MODE="0666", GROUP="video", SYMLINK+="video20"
 SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1b3f", ATTRS{idProduct}=="2247", ATTR{index}=="1", MODE="0666", GROUP="video", SYMLINK+="video21"
 ```
