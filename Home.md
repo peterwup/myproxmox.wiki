@@ -106,6 +106,7 @@ lxc.mount.entry: /dev/video21 dev/video1 none bind,optional,create=file
 ```
 
 https://man7.org/linux/man-pages/man7/cgroups.7.html
+https://www.kernel.org/doc/html/latest/admin-guide/devices.html
 
 **cat /proc/devices**
 # Device hirarchie 
