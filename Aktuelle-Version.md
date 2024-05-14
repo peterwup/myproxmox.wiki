@@ -1,3 +1,4 @@
+```
 # nano /etc/pve/lxc/108.conf
 # motioneye
 arch: amd64
@@ -15,7 +16,9 @@ lxc.cap.drop:
 lxc.cgroup2.devices.allow: c 81:* rwm
 lxc.mount.entry: /dev/video10 dev/video0 none bind,optional,create=file
 lxc.mount.entry: /dev/video11 dev/video1 none bind,optional,create=file
+```
 
+```
 # nano /etc/pve/lxc/110.conf
 # 3D Drucker
 arch: amd64
@@ -34,4 +37,4 @@ lxc.cgroup2.devices.allow: c 166:* rwm
 lxc.mount.entry: /dev/ttyPrusa dev/ttyUSB0 none bind,optional,create=file
 lxc.mount.entry: /dev/video20 dev/video0 none bind,optional,create=file
 lxc.mount.entry: /dev/video21 dev/video1 none bind,optional,create=file
-
+```
